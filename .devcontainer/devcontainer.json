@@ -1,0 +1,30 @@
+{
+	"name": "Dev Container",
+	"build": {
+		"dockerfile": "Dockerfile"
+	},
+	"remoteUser": "vscode",
+	"customizations": {
+		"vscode": {
+			"settings": {
+				"terminal.integrated.defaultProfile.linux": "zsh",
+				"terminal.integrated.profiles.linux": {
+					"zsh": {
+						"path": "/usr/bin/zsh"
+					}
+				}
+			}
+		}
+	},
+	"initializeCommand": "bash ${localWorkspaceFolder}/.devcontainer/initialize.sh",
+	"mounts": [
+		"source=${localWorkspaceFolder}/.devcontainer/.permissions-cache/permissions.json,target=/home/vscode/.cursor/permissions.json,type=bind,consistency=cached",
+		"source=${localEnv:HOME}/.claude-personal,target=/home/vscode/.claude-personal,type=bind,consistency=cached"
+	],
+	"containerEnv": {
+		"CLAUDE_CONFIG_DIR": "/home/vscode/.claude-personal",
+		"PATH": "/home/vscode/.local/bin:${containerEnv:PATH}",
+		"SHELL": "/usr/bin/zsh"
+	},
+	"postCreateCommand": "bash ${containerWorkspaceFolder}/.devcontainer/post-create.sh"
+}
